@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>月球暗巷 — Lunar Underpass</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- HUD -->
+    <div id="hud" style="display:none">
+      <div class="hud-left">
+        <span id="chapter-name"></span>
+        <span id="mission-text" class="mission-text"></span>
+      </div>
+      <div class="hud-right">
+        <div class="slugs-display" id="slugs-display" title="点击7次有惊喜">
+          <span class="slugs-icon">SLG</span>
+          <span id="slugs-value">0</span>
+        </div>
+        <button class="hud-btn" id="btn-skills">技能</button>
+        <button class="hud-btn" id="btn-save">存档</button>
+        <button class="hud-btn" id="btn-load">读档</button>
+        <button class="hud-btn" id="btn-restart">重来</button>
+      </div>
+    </div>
+
+    <!-- 任务栏 -->
+    <div id="mission-bar" style="display:none">
+      <span class="mission-icon">></span>
+      <span id="mission-current"></span>
+    </div>
+
+    <!-- 氧气条 -->
+    <div id="o2-bar">
+      <div class="o2-label">O2</div>
+      <div class="o2-track">
+        <div class="o2-fill" id="o2-fill"></div>
+      </div>
+    </div>
+
+    <!-- 故事区 -->
+    <div id="story-text"></div>
+
+    <!-- 选项区 -->
+    <div id="choices"></div>
+  </div>
+
+  <!-- 技能面板 -->
+  <div id="skill-panel">
+    <h2>技 能</h2>
+    <div id="skill-list"></div>
+  </div>
+
+  <!-- 调试面板 -->
+  <div id="debug-panel">
+    <h2>// 系统后门</h2>
+    <div id="debug-content"></div>
+    <div class="debug-actions">
+      <button onclick="Cheats.addSlugs()">+50,000 SLG</button>
+      <button onclick="Cheats.unlockAllSkills()">解锁全技能</button>
+      <button onclick="Cheats.maxTrust()">全NPC好感拉满</button>
+      <button onclick="Cheats.jumpScene()">跳转场景</button>
+    </div>
+    <input type="text" id="debug-input" placeholder="输入场景ID后点跳转..." />
+  </div>
+
+  <!-- 过渡遮罩 -->
+  <div id="overlay"></div>
+
+  <script src="story.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
